@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #f3f4f6; /* Enterprise conservative gray */
+}
+
+/* Theme variables based on Logo Green but restrained for Enterprise */
+:root {
+  --sidebar-bg: #111827; /* Sophisticated deep slate */
+  --sidebar-contrast: #0f172a;
+  --accent: #28b24a; /* Logo green, reserved for primary CTA */
+  --accent-hover: #1f9a3e;
+  --accent-subtle: rgba(40,178,74,0.1);
+  --enterprise-border: #e5e7eb;
+}
+
+.app-bg {
+  background-color: #f3f4f6;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, var(--sidebar-bg), var(--sidebar-contrast));
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 6px; /* Less rounded, more professional */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03); /* Subtle, structured shadow */
+  border: 1px solid var(--enterprise-border);
+}
+
+/* Form Elements */
+input[type="text"], textarea {
+  transition: all 150ms ease;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px; /* Crisper edges */
+  color: #1f2937;
+}
+
+input:focus, textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-subtle);
+  outline: none;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--accent);
+  color: white;
+  border-radius: 4px;
+  padding: 0.45rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 150ms ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* Tighter button shadow */
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Sidebar Nav active state */
+.active {
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid var(--accent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+/* Scroll area */
+.tab-panel {
+  height: calc(100vh - 4rem);
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar - less prominent */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
